@@ -100,10 +100,14 @@ const projects = [
       paperImg: '/assets/paperclip.png', 
       description: 'A cozy 2D color puzzle game I brought to life using Python. I built out the core game mechanics and logic from the ground up to make sure the gameplay loop felt smooth, satisfying, and just the right amount of challenging.',
       client: 'Personal Project',
-      liveLink: 'https://example.com', 
+      liveLink: '', 
       screenshots: [
-        '/assets/project5-shot1.png', 
-        '/assets/project5-shot2.png'
+        '/fillmaster/fill1.png', 
+        '/fillmaster/fill2.png',
+        '/fillmaster/fill3.png',
+        '/fillmaster/fill4.png',
+        '/fillmaster/fill5.png',
+        '/fillmaster/fill6.png'
       ]
     }
   ];
@@ -133,7 +137,6 @@ const projects = [
               Recent <span className="italic">projects</span>
             </h2>
           </motion.div>
-          
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
@@ -182,27 +185,21 @@ const projects = [
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            // ✅ CHANGE 1: items-start on mobile so modal starts from top of viewport,
-            // not behind the navbar. Also added pt-safe and overflow-y-auto here.
-            className="fixed inset-0 z-50 flex items-start md:items-center justify-center p-4 md:p-8 overflow-y-auto pt-[env(safe-area-inset-top)]"
+            className=" fixed inset-0 z-50 flex items-start md:items-center justify-center p-4 md:p-8 overflow-y-auto pt-[env(safe-area-inset-top)] md:pt-20"
             style={{ backgroundColor: 'rgba(46, 30, 18, 0.85)', backdropFilter: 'blur(8px)' }}
             onClick={() => setSelectedProject(null)} 
           >
             <motion.div 
-              // ✅ CHANGE 2: mt-16 on mobile pushes the card below the navbar.
-              // md:mt-0 removes it on desktop where centering handles placement.
-              // Also added mb-4 so it doesn't clip at the bottom on short screens.
-              className="relative w-full max-w-5xl bg-[#F9F6F0] shadow-2xl flex flex-col overflow-hidden mt-16 md:mt-0 mb-4 md:mb-0"
+              className=" relative w-full max-h-[800px] md:max-h-[700px] max-w-5xl bg-[#F9F6F0] shadow-2xl flex flex-col overflow-y-auto mt-16 md:mt-0 mb-4 md:mb-0"
               initial={{ scale: 0.95, y: 30 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.95, y: 30 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
               onClick={(e) => e.stopPropagation()} 
             >
-              {/* ✅ CHANGE 3: z-30 (was z-20) ensures button is always tappable above content */}
               <button 
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-3 right-4 pt-12 md:pt-14 md:top-6 md:right-6 z-30 bg-[#2e1e12]/30 hover:bg-[#2e1e12]/60 backdrop-blur-md p-2 rounded-full text-white transition-colors"
+                className="absolute top-3 right-4 md:top-6 md:right-6 z-30 bg-[#2e1e12]/30 hover:bg-[#2e1e12]/60 backdrop-blur-md p-2 rounded-full text-white transition-colors"
               >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -210,7 +207,7 @@ const projects = [
                 </svg>
               </button>
 
-              <div className="p-6 md:p-12 pt-14 md:pt-16 flex-1 text-[#2C2520] relative z-10 bg-[#F9F6F0] mb-12">
+              <div className="p-6 md:p-12 pt-14 md:pt-20 flex-1 text-[#2C2520] relative z-10 bg-[#F9F6F0] mb-12">
                 <p className="font-sans text-xs tracking-widest uppercase text-[#8c827a] mb-4">
                   {selectedProject.tags}
                 </p>
