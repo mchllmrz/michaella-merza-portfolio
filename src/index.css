@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F5F2EB;
+  color: #3A332C;
+}
+
+/* Custom 3D Utilities for the Envelope */
+.rotate-x-180 {
+  transform: rotateX(180deg);
+}
+.rotate-x-0 {
+  transform: rotateX(0deg);
+}
