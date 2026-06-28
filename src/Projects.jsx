@@ -96,9 +96,10 @@ const projects = [
       title: 'Fill Master', 
       tags: 'PYTHON DEVELOPMENT · GAME LOGIC', 
       span: 'md:col-span-1', 
+      role: 'Full Stack',
       rotation: -1,
       paperImg: '/assets/paperclip.png', 
-      description: 'A cozy 2D color puzzle game I brought to life using Python. I built out the core game mechanics and logic from the ground up to make sure the gameplay loop felt smooth, satisfying, and just the right amount of challenging.',
+      description: 'A cozy 2D color puzzle game I brought to life using Python. I built out the core game mechanics and logic from the ground up to make sure the gameplay loop felt smooth, satisfying, and just the right amount of challenging.  Note: There is no live link as of the moment',
       client: 'Personal Project',
       liveLink: '', 
       screenshots: [
